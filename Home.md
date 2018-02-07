@@ -39,7 +39,43 @@ You can decide whether to create your Deskband with Winforms or Wpf.
 ```
 
 ## Attributes
-There are 3 attributes that are needed on your deskband class
+There are 3 attributes that need to be added to your deskband class
 * `[ComVisible(true)]`
 * `[Guid("F61EF213-351A-4EAA-82C8-CB9221AC8ABB")]`
 * `[CSDeskBandRegistration(Name = "Sample Deskband")]`
+
+```C#
+    [ComVisible(true)]
+    [Guid("F61EF213-351A-4EAA-82C8-CB9221AC8ABB")]
+    [CSDeskBandRegistration(Name = "Sample Deskband")]
+    public partial class UserControl1
+    {
+        public UserControl1()
+        {
+            InitializeComponent();
+        }
+    }
+```
+
+## Usage
+### Deskband Options
+
+
+## Deskband Installation
+You need to start an elevated command prompt and be able to use `regasm.exe`
+An easy way to do this is use the Developer Command Prompt for Visual Studio. Make sure that you use the correct version of regasm that matches your platform.
+```
+cd Sample.Win\bin\Debug
+
+regasm /codebase Sample.Win.dll
+```
+The `/codebase` switch will add the path of the dll into the registry entry.
+
+Alternatively, register the assemblies into the Global Assembly Cache.
+```
+gacutil -i CSDeskBand.dll
+gacutil -i CSDeskBand.Win.dll
+gacutil -i Sample.Win.dll
+regasm Sample.Win.dll
+```
+_Note that GAC installation requires the assemblies to be [Strong-Named](https://docs.microsoft.com/en-us/dotnet/framework/app-domains/strong-named-assemblies)_
