@@ -1,7 +1,7 @@
 Welcome to the CSDeskBand wiki!
 
 # Getting Started
-These are quick setup guides to get you started.
+This is a quick guide to get you started.
 You can decide whether to create your Deskband with Winforms or Wpf.
 
 ## Project Setup
@@ -59,7 +59,22 @@ There are 3 attributes that need to be added to your deskband class
 
 ## Usage
 ### Deskband Options
+Deskband options can be set through the `Options` property.
+These options include settings such as min/max size and context menu items (see below).
+```C#
+Options.MinHorizontal.Width = 500;
+```
+### Context menu
+You can add items to the deskband context menu through `Options.ContextMenuItems`.
+```C#
+var action = new CSDeskBandMenuAction("Action!");
+action.Clicked += (sender, args) => Console.WriteLine("Clicked!");
+Options.ContextMenuItems.add(action);
+```
+Context menu items include `CSDeskBandMenuAction` `CSDeskBandMenu` `CSDeskBandSeparator`
 
+### TaskbarInfo
+The `TaskbarInfo` property allows you to get information about the state of the size, orientation and edge of the taskbar.
 
 ## Deskband Installation
 You need to start an elevated command prompt and be able to use `regasm.exe`
@@ -79,3 +94,5 @@ gacutil -i Sample.Win.dll
 regasm Sample.Win.dll
 ```
 _Note that GAC installation requires the assemblies to be [Strong-Named](https://docs.microsoft.com/en-us/dotnet/framework/app-domains/strong-named-assemblies)_
+
+Now right click the taskbar > Toolbars > your deskband
