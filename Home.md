@@ -96,3 +96,6 @@ regasm Sample.Win.dll
 _Note that GAC installation requires the assemblies to be [Strong-Named](https://docs.microsoft.com/en-us/dotnet/framework/app-domains/strong-named-assemblies)_
 
 Now right click the taskbar > Toolbars > your deskband
+
+# Notes
+There were issues with transparency for Wpf. Using an `ElementHost` would disable the transparency effect probably due to airspace issues with mixing winforms and wpf. The current solution is to host the Wpf user control in a `ElementHost` which is then hosted in a Winforms `Form` which uses a transparency key. This of course creates issues with anti aliasing and artifacts that appear.
