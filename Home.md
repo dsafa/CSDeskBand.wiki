@@ -76,6 +76,9 @@ Context menu items include `CSDeskBandMenuAction` `CSDeskBandMenu` `CSDeskBandSe
 ### TaskbarInfo
 The `TaskbarInfo` property allows you to get information about the state of the size, orientation and edge of the taskbar.
 
+### WPF
+- **Transparency** : Transparency can be turned off by setting `TransparencyEnabled` property to false. _See notes below to see issues with Wpf and transparency_
+
 ## Deskband Installation
 You need to start an elevated command prompt and be able to use `regasm.exe`
 An easy way to do this is use the Developer Command Prompt for Visual Studio. Make sure that you use the correct version of regasm that matches your platform.
@@ -98,4 +101,4 @@ _Note that GAC installation requires the assemblies to be [Strong-Named](https:/
 Now right click the taskbar > Toolbars > your deskband
 
 # Notes
-There were issues with transparency for Wpf. Using an `ElementHost` would disable the transparency effect probably due to airspace issues with mixing winforms and wpf. The current solution is to host the Wpf user control in a `ElementHost` which is then hosted in a Winforms `Form` which uses a transparency key. This of course creates issues with anti aliasing and artifacts that appear.
+There were issues with transparency for Wpf. Using an `ElementHost` would disable the transparency effect probably due to airspace issues with mixing winforms and wpf. The current solution is to host the Wpf user control in a `ElementHost` which is then hosted in a Winforms `Form` which uses a transparency key. This of course creates issues with anti aliasing and can cause artifacts. The color key can be changed through the `TransparencyColorKey` property.
