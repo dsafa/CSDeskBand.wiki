@@ -62,14 +62,35 @@ There are 3 attributes that need to be added to your deskband class
 Deskband options can be set through the `Options` property.
 These options include settings such as min/max size and context menu items (see below).
 ```C#
-Options.MinHorizontal.Width = 500;
+Options.MinHorizontalSize = new Size(200, 40)
+Options.HorizontalSize = new Size(200, 40)
+Options.MaxHorizontalHeight = 40
+Options.MinVerticalSize = new Size(60, 200)
+Options.VerticalSize = new Size(60, 200)
+Options.MaxVerticalWidth = 60
+Options.Title = "Title"
+Options.ShowTitle = false
+Options.IsFixed = false
+Options.HeightIncrement = 1
+Options.HeightCanChange = false
 ```
 ### Context menu
 You can add items to the deskband context menu through `Options.ContextMenuItems`.
 ```C#
-var action = new CSDeskBandMenuAction("Action!");
+// Clickable menu item
+var action = new DeskBandMenuAction("Action!");
 action.Clicked += (sender, args) => Console.WriteLine("Clicked!");
-Options.ContextMenuItems.add(action);
+action.Enabled = true;
+action.Checked = true;
+Options.ContextMenuItems.Add(action);
+
+// submenu
+var sub = new DeskBandMenu("sub menu");
+sub.Items.Add(new DeskBandMenuAction("subitem"));
+Options.ContextMenuItems.Add(sub);
+
+// menu item separator
+Options.ContextMenuItems.Add(new DeskBandMenuSeparator());
 ```
 Context menu items include `CSDeskBandMenuAction` `CSDeskBandMenu` `CSDeskBandSeparator`
 
