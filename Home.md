@@ -101,4 +101,4 @@ _Note that GAC installation requires the assemblies to be [Strong-Named](https:/
 Now right click the taskbar > Toolbars > your deskband
 
 # Notes
-There were issues with transparency for Wpf. Using an `ElementHost` would disable the transparency effect probably due to issues with mixing winforms and wpf. The current solution is to host the Wpf user control in a `ElementHost` which is then hosted in a Winforms `Form` which uses a transparency key. This of course creates issues with anti aliasing and can cause artifacts. The color key can be changed through the `TransparencyColorKey` property.
+There are issues with transparency for WPF. Due to the [airspace issue](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/technology-regions-overview), we can't have a transparent WPF window since the taskbar uses win32 (gdi/gdi+). The current solution is to host the WPF user control in a `ElementHost` which is then hosted in a Winforms `Form` that uses a transparency key. This of course creates issues with anti aliasing and can cause artifacts. The color key can be changed through the `TransparencyColorKey` property.
